@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(-45deg, #f8f5f2, #f0ebe5, #e8e2d9, #e0d9ce);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            color: #5a4e3c;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Background Elements */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(2px);
+            animation: float 25s infinite linear;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0.7;
+            }
+            25% {
+                transform: translate(50px, -50px) rotate(90deg);
+                opacity: 0.9;
+            }
+            50% {
+                transform: translate(0, -100px) rotate(180deg);
+                opacity: 0.7;
+            }
+            75% {
+                transform: translate(-50px, -50px) rotate(270deg);
+                opacity: 0.9;
+            }
+        }
+
+        /* Content */
+        .content {
+            text-align: center;
+            max-width: 800px;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d4af7f, #c19a6b, #a67c52);
+        }
+
+        .title-container {
+            margin-bottom: 3rem;
+        }
+
+        .main-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 500;
+            color: #5a4e3c;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .typed-text {
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: #8b7d6b;
+            margin-bottom: 2rem;
+            min-height: 2.5rem;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.3em;
+            background-color: #c19a6b;
+            margin-left: 4px;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            border: 1px solid rgba(209, 198, 182, 0.3);
+            position: relative;
+        }
+
+        .message-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            color: #d4af7f;
+            opacity: 0.3;
+        }
+
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #6b5e4a;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            color: #a67c52;
+            font-weight: 500;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            color: #8b7d6b;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #d4af7f 0%, #c19a6b 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(193, 154, 107, 0.2);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(193, 154, 107, 0.3);
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Decorative elements */
+        .decorative-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d4af7f, transparent);
+            margin: 2.5rem auto;
+            width: 200px;
+        }
+
+        .date-display {
+            font-size: 1rem;
+            color: #a67c52;
+            letter-spacing: 2px;
+            margin-top: 1rem;
+            font-weight: 300;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .content {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .main-title {
+                font-size: 2.8rem;
+            }
+            
+            .message-box {
+                padding: 2rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2.2rem;
+            }
+            
+            .content {
+                padding: 1.5rem;
+            }
+            
+            .message-box {
+                padding: 1.5rem;
+            }
+            
+            .nav-btn {
+                padding: 0.9rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-elements" id="bgElements"></div>
+
+    <div class="container">
+        <div class="content">
+            <div class="title-container">
+                <h1 class="main-title">Selamat Ulang Tahun</h1>
+                <div class="typed-text" id="typedText"></div>
+            </div>
+            
+            <div class="message-box">
+                <p class="message">
+                    Di hari yang istimewa ini, semoga setiap detiknya dihiasi dengan kebahagiaan, 
+                    setiap momennya dipenuhi dengan tawa, dan setiap harinya menjadi lebih baik dari sebelumnya.
+                </p>
+                <p class="message">
+                    Teruslah menjadi <span class="highlight">dirimu sendiri</span> dimanapun berada, 
+                    dan semoga semua impian serta harapanmu perlahan menjadi kenyataan.
+                </p>
+                <div class="signature">- Dari Mr IMF -</div>
+            </div>
+            
+            <div class="decorative-line"></div>
+            
+            <div class="date-display">Hari Spesial</div>
+            
+            <button class="nav-btn" onclick="goToMessage()">
+                Baca Pesan Spesial
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Create floating background elements
+        function createFloatingElements() {
+            const bgElements = document.getElementById('bgElements');
+            const colors = [
+                'rgba(212, 175, 127, 0.08)',
+                'rgba(193, 154, 107, 0.06)',
+                'rgba(166, 124, 82, 0.05)',
+                'rgba(139, 125, 107, 0.04)'
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                
+                const size = Math.random() * 120 + 30;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 20;
+                const duration = Math.random() * 10 + 20;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                element.style.width = `${size}px`;
+                element.style.height = `${size}px`;
+                element.style.left = `${left}%`;
+                element.style.top = `${top}%`;
+                element.style.animationDelay = `${delay}s`;
+                element.style.animationDuration = `${duration}s`;
+                element.style.background = color;
+                
+                bgElements.appendChild(element);
+            }
+        }
+
+        // Typing effect
+        const texts = [
+            "Hari ini adalah hari spesialmu.",
+            "Momen berharga yang penuh makna.",
+            "Semoga kebahagiaan selalu menyertaimu.",
+            "Di hari ulang tahun yang penuh berkah ini."
+        ];
+        
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedTextElement = document.getElementById('typedText');
+        const typingSpeed = 80;
+        const deletingSpeed = 50;
+        const pauseTime = 1500;
+
+        function typeText() {
+            const currentText = texts[textIndex];
+            
+            if (isDeleting) {
+                typedTextElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedTextElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            if (!isDeleting && charIndex === currentText.length) {
+                isDeleting = true;
+                setTimeout(typeText, pauseTime);
+                return;
+            }
+            
+            if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                setTimeout(typeText, 500);
+                return;
+            }
+            
+            const speed = isDeleting ? deletingSpeed : typingSpeed;
+            setTimeout(typeText, speed);
+        }
+
+        // Navigation
+        function goToMessage() {
+            // Fade out effect
+            document.querySelector('.content').style.opacity = '0';
+            document.querySelector('.content').style.transform = 'translateY(20px)';
+            document.querySelector('.content').style.transition = 'all 0.5s ease';
+            
+            setTimeout(() => {
+                window.location.href = 'message.html';
+            }, 500);
+        }
+
+        // Set current date
+        function setDate() {
+            const dateElement = document.querySelector('.date-display');
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = now.toLocaleDateString('id-ID', options);
+            dateElement.textContent = formattedDate;
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            createFloatingElements();
+            setDate();
+            
+            // Start typing effect after a short delay
+            setTimeout(() => {
+                typedTextElement.innerHTML = '';
+                typeText();
+            }, 1000);
+            
+            // Fade in content
+            setTimeout(() => {
+                document.querySelector('.content').style.opacity = '1';
+                document.querySelector('.content').style.transform = 'translateY(0)';
+            }, 300);
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            document.getElementById('bgElements').innerHTML = '';
+            createFloatingElements();
+        });
+    </script>
+</body>
+</html>
